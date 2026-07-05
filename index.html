@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCabs | Book Your Ride</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&libraries=places"></script>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">City<span>Cabs</span></div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#">Our Fleet</a></li>
+                <li><a href="#" id="services-nav">Services</a></li>
+                <li><a href="#" id="contact-nav">Contact</a></li>
+            </ul>
+            <a href="#" class="btn-nav" id="login-nav">Login / Register</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h1>Reliable Rides, <br>Just a Click Away.</h1>
+                <p>Book a premium cab at the lowest fares. Safe, fast, and reliable drivers at your service 24/7.</p>
+            </div>
+            
+            <div class="booking-card">
+                <h3>Book Your Ride</h3>
+                <form id="booking-form">
+                    <div class="input-group">
+                        <label for="pickup">Pickup Location</label>
+                        <input type="text" id="pickup" placeholder="Enter pickup location" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="drop">Drop Location</label>
+                        <input type="text" id="drop" placeholder="Enter destination" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="time">Time</label>
+                            <input type="time" id="time" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="cab-type">Cab Type</label>
+                        <select id="cab-type">
+                            <option value="economy">Economy (Sedan/Hatchback)</option>
+                            <option value="premium">Premium (Luxury Sedan)</option>
+                            <option value="suv">SUV (For Large Groups)</option>
+                        </select>
+                    </div>
+
+                    <div id="fare-display-box" class="fare-box hidden">
+                        <h4>Trip Summary</h4>
+                        <div class="fare-row"><span>Distance:</span> <strong id="summary-distance">0.0 km</strong></div>
+                        <div class="fare-row"><span>Estimated Duration:</span> <strong id="summary-duration">0 mins</strong></div>
+                        <hr>
+                        <div class="fare-row total"><span>Estimated Fare:</span> <strong id="summary-total">$0.00</strong></div>
+                    </div>
+
+                    <button type="submit" class="btn-book">Book Now</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="services">
+        <h2>Why Choose Us?</h2>
+        <div class="services-grid">
+            <div class="service-box">
+                <div class="icon">⏱️</div>
+                <h3>Fast Pickup</h3>
+                <p>Our drivers are strategically located to reach you within minutes of booking.</p>
+            </div>
+            <div class="service-box">
+                <div class="icon">💰</div>
+                <h3>Affordable Rates</h3>
+                <p>No hidden charges or unexpected surge pricing. Know your fare upfront.</p>
+            </div>
+            <div class="service-box">
+                <div class="icon">🛡️</div>
+                <h3>Safe & Secure</h3>
+                <p>Verified drivers, GPS tracked rides, and 24/7 emergency support for your peace of mind.</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="services-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" id="close-services">&times;</span>
+            <h2>Our Premium Services</h2>
+            <hr class="modal-divider">
+            <div class="modal-body-grid">
+                <div class="modal-item">
+                    <h4>City Transfers</h4>
+                    <p>Point-to-point drop-offs anywhere inside the city limits with zero hassle.</p>
+                </div>
+                <div class="modal-item">
+                    <h4>Airport Rides</h4>
+                    <p>Scheduled flights? Rely on our flight-tracking, timely airport drop and pick-up services.</p>
+                </div>
+                <div class="modal-item">
+                    <h4>Intercity Travel</h4>
+                    <p>Comfortable multi-day or single-day outstation trips with experienced highway drivers.</p>
+                </div>
+                <div class="modal-item">
+                    <h4>Hourly Rentals</h4>
+                    <p>Book a cab by the hour to run chores, attend meetings, or tour the town at your own pace.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" id="close-contact">&times;</span>
+            <h2>Contact Us</h2>
+            <hr class="modal-divider">
+            <div class="contact-info">
+                <p><strong>📞 Phone:</strong> +1 (555) 019-2834</p>
+                <p><strong>✉️ Email:</strong> support@citycabs.com</p>
+                <p><strong>📍 HQ Address:</strong> 123 Mobility Way, Suite 400, Metropolia</p>
+                <p style="margin-top: 15px; font-size: 13px; color: #777;">Our customer helpline is operational 24 hours a day, 7 days a week.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="login-modal" class="modal-overlay">
+        <div class="modal-content auth-modal">
+            <span class="close-btn" id="close-login">&times;</span>
+            <div class="auth-tabs">
+                <button class="tab-btn active" id="tab-login">Login</button>
+                <button class="tab-btn" id="tab-register">Register</button>
+            </div>
+            <form id="form-login" class="auth-form">
+                <div class="input-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" placeholder="name@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter password" required>
+                </div>
+                <div class="auth-options">
+                    <label><input type="checkbox"> Remember me</label>
+                    <a href="#" class="forgot-pass">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn-book">Sign In</button>
+            </form>
+            <form id="form-register" class="auth-form hidden">
+                <div class="input-group">
+                    <label for="reg-name">Full Name</label>
+                    <input type="text" id="reg-name" placeholder="John Doe" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-email">Email Address</label>
+                    <input type="email" id="reg-email" placeholder="name@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-phone">Phone Number</label>
+                    <input type="tel" id="reg-phone" placeholder="123-456-7890" required>
+                </div>
+                <div class="input-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" placeholder="Create password" required>
+                </div>
+                <button type="submit" class="btn-book">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 CityCabs. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
